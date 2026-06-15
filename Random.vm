@@ -1,0 +1,37 @@
+function Random.setSeed 0
+push argument 0
+pop static 0
+push constant 0
+return
+function Random.rand 0
+push static 0
+push constant 20251
+call Math.multiply 2
+push constant 12345
+add
+push constant 32767
+and
+pop static 0
+push static 0
+return
+function Random.randRange 1
+call Random.rand 0
+pop local 0
+push local 0
+push constant 0
+lt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push local 0
+neg
+pop local 0
+label IF_FALSE0
+push local 0
+push local 0
+push argument 0
+call Math.divide 2
+push argument 0
+call Math.multiply 2
+sub
+return

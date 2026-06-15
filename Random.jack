@@ -1,0 +1,23 @@
+class Random {
+    static int seed;
+    
+    function void setSeed(int newSeed) {
+        let seed = newSeed;
+        return;
+    }
+    
+    function int rand() {
+        // Linear congruential generator
+        let seed = (seed * 20251 + 12345) & 32767;
+        return seed;
+    }
+    
+    function int randRange(int range) {
+        var int result;
+        let result = Random.rand();
+        if (result < 0) {
+            let result = -result;
+        }
+        return result - ((result / range) * range);
+    }
+}
